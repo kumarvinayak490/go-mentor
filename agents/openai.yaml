@@ -1,0 +1,4 @@
+interface:
+  display_name: "Go Mentor"
+  short_description: "Learn Go with adaptive placement and a personal roadmap"
+  default_prompt: "Use $go-mentor init to resume my Go practice."

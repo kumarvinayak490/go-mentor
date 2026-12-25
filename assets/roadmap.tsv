@@ -1,0 +1,38 @@
+01	Two sum	Complement lookup	Return distinct indices in order	two_sum
+02	Reverse string	UTF-8 and runes	Reverse a mixed-script string	reverse_string
+03	Palindrome	Two pointers	Handle empty, odd and even inputs	palindrome
+04	Anagram	Frequency maps	Count duplicate runes	anagram
+05	Second largest	Loop invariants	Handle ties and too few distinct values	second_largest
+06	Missing number	Index boundaries	Test both endpoints	missing_number
+07	Move zeros	In-place updates	Preserve relative order	move_zeros
+08	Brackets	Stack invariants	Reject an unmatched closer	brackets
+09	Merge sorted	Two sorted inputs	Check remaining tails	merge_sorted
+10	Longest unique	Sliding windows	Count runes and handle repeats	longest_unique
+11	Reverse list	Pointer lifetime	Trace a one-node list	reverse_list
+12	Odd even	Channel coordination	Explain the final turn	odd_even
+13	Counter	Shared state	Run the race detector	counter
+14	Fan-in	Channel lifetime	Handle closure in either order	fan_in
+15	Parallel calls	Context deadlines	Explain error precedence and cleanup	parallel_calls
+16	Worker pool	Bounded parallelism	Keep output order	worker_pool
+17	Rate limiter	Window boundaries	Check exact expiration	rate_limiter
+18	Fan-out / fan-in pipeline	Combine fan-out and fan-in	Every input processed once	pipeline
+19	Cancellable worker pool	Bound parallel work	Workers exit on early cancellation	cancellable_worker_pool
+20	Concurrent cache	Coordinate reads and writes	Race-tested concurrent access	concurrent_cache
+21	TTL cache	Expire entries	Deterministic boundary tests	ttl_cache
+22	Retry	Back off after transient failures	Cancellation during a delay	retry
+23	Token bucket	Support bursts and refill	Verify capacity over simulated time	token_bucket
+24	HTTP aggregator	Combine upstream responses	Slow and failed upstreams	http_aggregator
+25	Graceful shutdown	Drain in-flight requests	Bound shutdown time	graceful_shutdown
+26	Duplicate suppression	Share concurrent work	Independent keys run concurrently	duplicate_suppression
+27	LRU cache	Maintain eviction order	Reads update recency	lru_cache
+28	First program	Variables and functions	Return a greeting for an empty name	first_program
+29	Loops and conditions	Trace branches	Sum only positive values	loops
+30	Slices and maps	Group values	Count repeated names without mutating input	collections
+31	Errors and structs	Validate a record	Explain zero values and invalid input	validation
+32	Table tests	Design boundaries	Identify an off-by-one defect	table_tests
+33	HTTP basics	Route JSON requests	Check malformed input and status codes	http_basics
+34	Command-line tool	Parse input and flags	Handle malformed input and empty files	cli
+35	Interfaces	Replace a dependency	Test with an in-memory implementation	interfaces
+36	Search invariants	Find a sorted boundary	Verify missing and duplicate keys	search
+37	Graph traversal	Track reachable nodes	Handle cycles and isolated nodes	traversal
+38	Project milestone	Implement a learner-selected feature	Demonstrate a failure case and a test	project
