@@ -1,6 +1,7 @@
 """Rebuild the current plan from local files and dated observations. No writes here."""
 
 from pathway import personalize
+from journey import assign
 import csv
 import hashlib
 import re
@@ -27,7 +28,7 @@ RATINGS = {"queue", "independent", "missed", "guided"}
 FIELDS = set(
     """id date target kind summary concept question answer reasoning help support
 test result code feedback strength risk mistake hypothesis correction recall next
-rating due stage focus status requires resolution group level goal style minutes limit objective assessment grade""".split()
+rating due stage focus status requires resolution group goals level goal style minutes limit objective assessment grade""".split()
 )
 
 
@@ -209,6 +210,12 @@ def build(root, events):
         for key, title, goal, check, slug in csv.reader(f, delimiter="\t"):
             slugs[key] = slug
             plans[key] = dict(title=title, goal=goal, check=check, status="Planned")
+    for e in events:
+        validate_event(e)
+    if any("goals" in e for e in events):
+        selection = personalize(events, None, None)
+        if selection:
+            plans, slugs, _ = assign(plans, slugs, paths, selection)
     for key, entry in paths.items():
         name = Path(entry["path"]).name
         label = re.sub(r"^\d+_", "", name).replace("_", " ").capitalize()
@@ -219,7 +226,6 @@ def build(root, events):
     current = None
     last = None
     for e in events:
-        validate_event(e)
         key, kind = e["target"], e["kind"]
         require(e["id"] not in ids, f"Duplicate event {e['id']}")
         ids.add(e["id"])

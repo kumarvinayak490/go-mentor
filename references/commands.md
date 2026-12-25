@@ -30,7 +30,7 @@ An omitted target defaults to Resume here. Accept numbers, names, a file path, `
 
 ## New exercises and projects
 
-- Begin from the current roadmap. For a fresh numbered exercise create `exercises/NN_topic/practice.go` with package coding, prompt, constraints, examples, signature and an unimplemented stub. Add focused `practice_test.go` cases and `FEEDBACK.md`. No algorithm spoilers. For additional attempts use a unique `drills/slug` with the same layout and refer back to the parent.
+- Begin from the current personal roadmap. Use the exact numbered target and slug from mentoring/state.json, never the raw catalog row. For a fresh numbered exercise create `exercises/NN_topic/practice.go` with package coding, prompt, constraints, examples, signature and an unimplemented stub. Add focused `practice_test.go` cases and `FEEDBACK.md`. No algorithm spoilers. For additional attempts use a unique `drills/slug` with the same layout and refer back to the parent.
 - Create requested HTTP work under `http-development/name` with runnable main package, tests, sample requests, smoke script and feedback. Preserve one Go module at the project root. If a standalone install lacks a module, include a minimal root module in a requested new practice workspace.
 - Check normal cases, boundaries and relevant failures. For concurrency prefer deterministic synchronization over sleeps. Compile setup with `go test -run '^$' ./exercises/NN_topic` and use `-race` when available. Setup is never a learner attempt. Register the actual target even when only the scaffold exists.
 - When returning to an existing solution after a learning reset, avoid showing the prior code. Offer a new drill folder for a blank attempt. A reset does not reset source code.

@@ -1,7 +1,10 @@
 """Deterministic routing. The mentor assesses free-text reasoning."""
 
+from journey import TOPICS, topics, weave
+
 LEVELS = {"new": 0, "beginner": 1, "switching": 2, "intermediate": 3, "advanced": 4}
 TRACKS = {
+    "dsa": "04 08 09 10 11 36 37 27",
     "backend": "33 13 14 16 15 18 19 24 25 20 21 17 23",
     "interviews": "01 04 07 08 09 10 11 36 37 27 13 14 16 19",
     "competitive": "05 06 01 09 36 10 08 37 27",
@@ -49,7 +52,11 @@ GOAL_QUESTIONS = {
 
 def personalize(events, plans, current):
     prefs = None
+    phase = None
     any_prior = False
+    goals = []
+    modern = False
+    topic = None
     question = None
     answers = []
     for e in events:
@@ -74,7 +81,19 @@ def personalize(events, plans, current):
                 raise ValueError("Unknown level, goal or style")
             if not 5 <= prefs["minutes"] <= 180 or not 0 <= prefs["limit"] <= 5:
                 raise ValueError("Use 5–180 minutes and 0–5 follow-ups")
+            goals = [g.strip() for g in e.get("goals", prefs["goal"]).split(",")]
+            if (
+                goals[0] != prefs["goal"]
+                or len(set(goals)) != len(goals)
+                or any(g not in TRACKS for g in goals)
+            ):
+                raise ValueError("Use distinct supported goals with primary goal first")
             mode = prefs["assessment"]
+            if mode != "keep":
+                modern = "goals" in e
+            elif any_prior and "goals" in e and phase != "assessing":
+                modern = True
+            prefs["goals"] = goals
             if mode == "start":
                 answers = []
                 rank = LEVELS[prefs["level"]]
@@ -93,10 +112,20 @@ def personalize(events, plans, current):
             if grade not in ("clear", "partial", "gap"):
                 raise ValueError("Use clear, partial or gap")
             answers.append({"rank": rank, "grade": grade, "id": e["id"]})
+            if modern:
+                answers[-1]["topic"] = topic
             rank = max(0, min(5, rank + {"clear": 1, "partial": 0, "gap": -1}[grade]))
-            if len(answers) == 3 or grade == "gap" and rank == 0:
+            if len(answers) == 3 or not modern and grade == "gap" and rank == 0:
                 phase = "placed"
         if prefs and phase == "assessing":
+            if modern:
+                topic = next(
+                    t
+                    for t in topics(goals)
+                    if t not in {a.get("topic") for a in answers}
+                )
+                question = TOPICS[topic][rank]
+                continue
             pool = BANK[rank]
             used = sum(a["rank"] == rank for a in answers)
             question = (
@@ -112,7 +141,19 @@ def personalize(events, plans, current):
             if any(e["kind"] not in ("focus", "pause", "created") for e in events)
             else "new"
         }, current
-    route = (BASE[rank] + " " + TRACKS[prefs["goal"]]).split()
+    if modern:
+        # Placement should not skip an entire foundation on three short answers.
+        entry = min(rank, LEVELS[prefs["level"]] + 1)
+        selection = weave(BASE[entry], goals, TRACKS, answers)
+        if plans is None:
+            return selection
+        by_catalog = {v["catalog_id"]: k for k, v in plans.items() if "catalog_id" in v}
+        route = sorted((by_catalog[k] for k in selection), key=int)
+        prefs["numbering"] = "personal"
+    else:
+        if plans is None:
+            return None
+        route = (BASE[rank] + " " + TRACKS[prefs["goal"]]).split()
     pending = [k for k in route if plans[k]["status"] != "Completed"]
     repair = [
         k
@@ -123,6 +164,8 @@ def personalize(events, plans, current):
     result = dict(prefs, phase=phase, checks=answers, route=route, up_next=pending[:3])
     if phase == "assessing":
         result["question"] = question
+        if modern:
+            result["topic"] = topic
     elif pending and not current:
         key = pending[0]
         current = dict(

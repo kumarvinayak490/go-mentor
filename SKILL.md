@@ -11,6 +11,10 @@ Teach for independent problem solving and technical interviews. Follow the learn
 
 For init, continue, goals, settings, placement and roadmap read [onboarding](references/onboarding.md). Start with tracker status. In a fresh workspace without prior permission offer local tracking or chat-only. For new or assessing sessions follow onboarding instead of the warm-up. Returning sessions with a pending learner question resume it first. Follow configured style, minutes and review limit over defaults throughout all references. Use the installed script path from this SKILL.md and keep all state in a separate practice directory.
 
+## Personalized numbering and multiple goals
+
+For every new profile record all requested tracks in priority order, including a single goal. See onboarding.md. The roadmap in mentoring/ and targets in state.json map personal numbers to topics. Use these for every action, including create, review, mock, revision and links. Never use a raw catalog number as a learner number. For personal plans create exactly exercises/NN_slug/ from the selected target's number and slug. Use catalog_id only for internal lookup. Never rename previous work. Do not present a provisional route during placement.
+
 ## Begin or resume
 
 1. Work from the learner's project root, never from the installed skill folder. Use `python3 -B .agents/skills/go-mentor/scripts/mentor.py` as the tracker in a repo installation. For another installation substitute the absolute path of this skill's `scripts/mentor.py`. It needs Python 3.9+ and no external dependencies.

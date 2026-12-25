@@ -148,6 +148,15 @@ def add(events, e, root, today):
             "Code changed since the check. Review it again.",
         )
         e["code"] = actual
+    if e.get("kind") == "configure" and "goals" not in e and "goal" in e:
+        previous = next(
+            (v for v in reversed(events) if v.get("kind") == "configure"), {}
+        )
+        e["goals"] = (
+            previous.get("goals", e["goal"])
+            if previous.get("goal") == e["goal"]
+            else e["goal"]
+        )
     for prior in events:
         if prior["id"] == e.get("id"):
             require(e == prior, "Event ID reused with different content")

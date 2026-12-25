@@ -62,17 +62,22 @@ def render(state, events):
     profile = state["profile"]
     overview = "Use `$go-mentor goals` to personalize your practice."
     if "goal" in profile:
-        overview = f"**{cell(profile['objective'])}** · {profile['goal']} · {profile['style']} · {profile['minutes']} min · up to {profile['limit']} follow-ups.\n\nPlacement · {profile['phase']} · {len(profile['checks'])} checks. Self-reported starting point · {profile['level']}."
+        overview = f"**{cell(profile['objective'])}** · {', '.join(profile['goals'])} · {profile['style']} · {profile['minutes']} min · up to {profile['limit']} follow-ups.\n\nPlacement · {profile['phase']} · {len(profile['checks'])} checks. Self-reported starting point · {profile['level']}."
         if profile.get("question"):
             overview += "\n\nNext diagnostic · " + profile["question"]
     route = profile.get("route", [])
     path_text = overview
     if route:
         path_text += "\n\n## Recommended sequence\n\n" + table(
-            ["Step", "Activity", "Check", "Status"],
+            ["Track", "Activity", "Check", "Status"],
             (
-                [i, linked(k, targets[k]), targets[k]["check"], targets[k]["status"]]
-                for i, k in enumerate(route, 1)
+                [
+                    targets[k].get("track", "practice"),
+                    linked(k, targets[k]),
+                    targets[k]["check"],
+                    targets[k]["status"],
+                ]
+                for k in route
             ),
         )
         if profile["up_next"]:
